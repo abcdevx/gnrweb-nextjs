@@ -29,7 +29,7 @@ export const siteConfig = {
 
   hero: {
     headline: 'Good N\' Rowdy Band',
-    tagline: 'Hometown Country Rock Built For Any Stage',
+    tagline: 'Midwestern Country Rock Built For Any Stage',
     ctaLabel: 'See Our Shows',
     ctaHref: '/shows',
   },
@@ -65,7 +65,7 @@ export const siteConfig = {
     tiktok: '',
     spotify: '',
     appleMusic: '',
-    youtube: '',
+    youtube: 'https://www.youtube.com/@GoodNRowdy',
   },
 
   members: [
@@ -91,6 +91,15 @@ export const siteConfig = {
     '/photos/IMG_8622.JPG',
   ],
 
+  epk: {
+    heading: 'Electronic Press Kit',
+    subheading: 'Watch our EPK video or download a copy for your venue, festival, or event.',
+    youtubeId: 'KCnd_kxMcuY',
+    youtubeUrl: 'https://www.youtube.com/watch?v=KCnd_kxMcuY',
+    downloadPath: '/good-n-rowdy-epk.mp4',
+    downloadFilename: 'Good-N-Rowdy-EPK.mp4',
+  },
+
   latestRelease: {
     title: '',
     subtitle: '',
@@ -109,7 +118,7 @@ export const siteConfig = {
   },
 
   contact: {
-    bookingEmail: '',
+    bookingEmail: 'info@goodnrowdy.com',
     generalEmail: '',
     phone: '',
   },

@@ -109,10 +109,10 @@ export default async function ShowsPage() {
     <div className="relative">
 
       {/* Subhero */}
-      <div className="relative border-b border-[var(--gnr-border)] h-64 sm:h-80 flex items-center justify-center overflow-hidden">
+      <div className="relative border-b border-[var(--gnr-border)] h-52 sm:h-80 flex items-center justify-center overflow-hidden">
         <Image src="/photos/The Band.jpg" alt="Good n' Rowdy" fill className="object-cover" style={{ objectPosition: 'center 25%' }} priority sizes="100vw" quality={90} />
         <div className="absolute inset-0 bg-black/55" />
-        <h1 className="absolute bottom-4 left-0 right-0 text-center text-5xl sm:text-6xl text-white z-10">Shows</h1>
+        <h1 className="absolute bottom-4 left-0 right-0 text-center text-4xl sm:text-6xl text-white z-10 px-4">Shows</h1>
       </div>
 
       {/* Content area with brushed metal background */}
@@ -162,7 +162,7 @@ export default async function ShowsPage() {
                       <div className="flex flex-col gap-3 px-5 py-5 w-full min-w-0">
 
                         {/* Row 1: date · time + Next Show badge */}
-                        <div className="flex items-center justify-between gap-4">
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
                           <span className="font-[family-name:var(--gnr-font-display)] text-xs uppercase tracking-widest text-[var(--gnr-brand)]">
                             {formatDate(show.event_date)}
                             {!isPrivate && show.event_time && (

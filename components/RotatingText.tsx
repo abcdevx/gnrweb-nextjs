@@ -45,7 +45,7 @@ export default function RotatingText() {
   }, [phase, wordIndex, displayed])
 
   return (
-    <div className="flex items-center justify-center gap-0 font-[family-name:var(--gnr-font-display)] text-sm uppercase tracking-widest text-[var(--gnr-muted)] whitespace-nowrap">
+    <div className="flex items-center justify-center gap-0 font-[family-name:var(--gnr-font-display)] text-xs sm:text-sm uppercase tracking-wider sm:tracking-widest text-[var(--gnr-muted)] whitespace-nowrap">
       <span>Find us at a&nbsp;</span>
       <span className="relative inline-block">
         <span aria-hidden className="invisible">dance&nbsp;floor</span>

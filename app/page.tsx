@@ -5,7 +5,7 @@ import { getShows } from '@/lib/soundcheck'
 import type { Show } from '@/types'
 import RotatingText from '@/components/RotatingText'
 import PhotoCollage from '@/components/PhotoCollage'
-import { FaMapMarkerAlt } from 'react-icons/fa'
+import { FaDownload, FaMapMarkerAlt, FaPlay, FaYoutube } from 'react-icons/fa'
 
 export const dynamic = 'force-dynamic'
 
@@ -51,7 +51,7 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative min-h-[92vh] flex flex-col items-center justify-center text-center px-6 overflow-hidden" style={{ backgroundColor: 'rgb(4,2,0)' }}>
+      <section className="relative min-h-[68vh] sm:min-h-[75vh] flex flex-col items-center justify-center text-center px-5 sm:px-6 py-12 sm:py-16 overflow-hidden" style={{ backgroundColor: 'rgb(4,2,0)' }}>
 
         {/* Background video */}
         <video autoPlay muted loop playsInline className="absolute inset-0 w-full h-full object-cover opacity-40">
@@ -68,23 +68,40 @@ export default async function HomePage() {
         <div className="absolute inset-0 pointer-events-none opacity-[0.03]" style={{ backgroundImage: 'repeating-linear-gradient(0deg,transparent,transparent 2px,#fff 2px,#fff 3px)', backgroundSize: '100% 4px' }} />
 
         {/* Hero content */}
-        <div className="relative flex flex-col items-center gap-4">
-          <h1 className="text-7xl sm:text-8xl md:text-9xl font-[family-name:var(--gnr-font-display)] font-bold uppercase tracking-tight text-white leading-none animate-[fadeUp_0.9s_ease-out_0.4s_both]">
-            {siteConfig.hero.headline}
+        <div className="relative flex flex-col items-center gap-5 max-w-4xl">
+          <div className="flex items-center gap-3 animate-[fadeUp_0.7s_ease-out_0.2s_both]">
+            <span className="h-px w-8 sm:w-12 bg-[var(--gnr-brand)]/60" />
+            <span className="font-[family-name:var(--gnr-font-display)] text-xs uppercase tracking-[0.35em] text-[var(--gnr-brand)]">
+              Central Illinois
+            </span>
+            <span className="h-px w-8 sm:w-12 bg-[var(--gnr-brand)]/60" />
+          </div>
+
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-[family-name:var(--gnr-font-display)] font-semibold uppercase tracking-[0.08em] text-[var(--gnr-text)] leading-[0.95] drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)] animate-[fadeUp_0.9s_ease-out_0.4s_both]">
+            Good <span className="text-[var(--gnr-brand)]">N&apos;</span> Rowdy Band
           </h1>
-          <p className="font-[family-name:var(--gnr-font-display)] text-sm sm:text-base uppercase tracking-[0.3em] text-[var(--gnr-muted)] animate-[fadeUp_0.9s_ease-out_0.7s_both]">
+
+          <p className="font-[family-name:var(--gnr-font-body)] italic text-base sm:text-xl text-[var(--gnr-text)]/80 tracking-wide animate-[fadeUp_0.9s_ease-out_0.7s_both]">
             {siteConfig.hero.tagline}
           </p>
-          <div className="flex flex-col sm:flex-row items-center gap-4 mt-2 animate-[fadeUp_0.9s_ease-out_1.1s_both]">
+
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4 mt-3 w-full max-w-xs sm:max-w-none animate-[fadeUp_0.9s_ease-out_1s_both]">
             <Link
               href={siteConfig.hero.ctaHref}
-              className="btn-gold inline-block font-[family-name:var(--gnr-font-display)] uppercase tracking-widest text-sm px-10 py-3 hover:opacity-90 transition-opacity"
+              className="btn-gold inline-flex items-center justify-center font-[family-name:var(--gnr-font-display)] uppercase tracking-widest text-sm px-8 py-3.5 sm:py-3 hover:opacity-90 transition-opacity"
             >
               {siteConfig.hero.ctaLabel}
             </Link>
+            <a
+              href="#epk-video"
+              className="inline-flex items-center justify-center gap-2 font-[family-name:var(--gnr-font-display)] uppercase tracking-widest text-sm px-8 py-3.5 sm:py-3 border border-[var(--gnr-brand)] bg-black/40 text-[var(--gnr-brand)] hover:bg-[var(--gnr-brand)] hover:text-black transition-colors"
+            >
+              <FaPlay size={11} />
+              Watch EPK
+            </a>
             <Link
               href="/book"
-              className="inline-block font-[family-name:var(--gnr-font-display)] uppercase tracking-widest text-sm px-10 py-3 border border-[var(--gnr-brand)] text-[var(--gnr-brand)] hover:bg-[var(--gnr-brand)] hover:text-black transition-colors"
+              className="inline-flex items-center justify-center font-[family-name:var(--gnr-font-display)] uppercase tracking-widest text-sm px-8 py-3.5 sm:py-3 border border-[var(--gnr-text)]/35 bg-black/40 text-[var(--gnr-text)] hover:border-[var(--gnr-brand)] hover:text-[var(--gnr-brand)] transition-colors"
             >
               Book The Band
             </Link>
@@ -95,8 +112,60 @@ export default async function HomePage() {
 
       </section>
 
+      {/* Electronic Press Kit */}
+      <section
+        id="epk"
+        className="scroll-mt-24 md:scroll-mt-[150px] border-t border-[var(--gnr-border)] py-14 sm:py-16 px-5 sm:px-6 bg-[var(--gnr-surface)]"
+      >
+        <div className="max-w-3xl mx-auto flex flex-col items-center text-center gap-6">
+          <div className="flex flex-col items-center gap-2">
+            <p className="font-[family-name:var(--gnr-font-display)] text-xs uppercase tracking-widest text-[var(--gnr-brand)]">
+              For Venues · Promoters · Press
+            </p>
+            <h2 className="text-3xl sm:text-5xl">{siteConfig.epk.heading}</h2>
+            <p className="text-sm sm:text-base text-[var(--gnr-muted)] max-w-xl">
+              {siteConfig.epk.subheading}
+            </p>
+          </div>
+
+          <div
+            id="epk-video"
+            className="scroll-mt-28 md:scroll-mt-[170px] w-full aspect-video border border-[var(--gnr-border)] bg-black overflow-hidden"
+          >
+            <iframe
+              src={`https://www.youtube.com/embed/${siteConfig.epk.youtubeId}`}
+              title={`${siteConfig.bandName} Electronic Press Kit`}
+              className="w-full h-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 mt-2 w-full max-w-xs sm:max-w-none">
+            <a
+              href={siteConfig.epk.downloadPath}
+              download={siteConfig.epk.downloadFilename}
+              className="btn-gold inline-flex items-center justify-center gap-2.5 font-[family-name:var(--gnr-font-display)] uppercase tracking-widest text-sm px-8 py-3.5 sm:py-3 hover:opacity-90 transition-opacity"
+            >
+              <FaDownload size={14} />
+              Download EPK
+            </a>
+            <a
+              href={siteConfig.epk.youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2.5 font-[family-name:var(--gnr-font-display)] uppercase tracking-widest text-sm px-8 py-3.5 sm:py-3 border border-[var(--gnr-brand)] text-[var(--gnr-brand)] hover:bg-[var(--gnr-brand)] hover:text-black transition-colors"
+            >
+              <FaYoutube size={16} />
+              Watch on YouTube
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Upcoming shows preview */}
-      <section className="border-t border-[var(--gnr-border)] pt-10 pb-20 px-6 bg-[var(--gnr-surface)]">
+      <section className="border-t border-[var(--gnr-border)] pt-10 pb-20 px-6">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12 flex flex-col items-center gap-3">
             <h2 className="text-4xl sm:text-5xl">Get Ready to Get Rowdy</h2>
@@ -132,7 +201,7 @@ export default async function HomePage() {
                       <div className="flex flex-col gap-3 px-5 py-5 w-full min-w-0">
 
                         {/* Row 1: date · time */}
-                        <div className="flex items-center justify-between gap-4">
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
                           <span className="font-[family-name:var(--gnr-font-display)] text-xs uppercase tracking-widest text-[var(--gnr-brand)]">
                             {formatDate(show.event_date)}
                             {!isPrivate && show.event_time && (

@@ -15,10 +15,10 @@ export default function AboutPage() {
   return (
     <>
       {/* Subhero */}
-      <div className="relative border-b border-[var(--gnr-border)] h-64 sm:h-80 flex items-center justify-center overflow-hidden">
+      <div className="relative border-b border-[var(--gnr-border)] h-52 sm:h-80 flex items-center justify-center overflow-hidden">
         <Image src="/photos/The Band.jpg" alt="Good n' Rowdy" fill className="object-cover" style={{ objectPosition: 'center 25%' }} priority sizes="100vw" quality={90} />
         <div className="absolute inset-0 bg-black/55" />
-        <h1 className="absolute bottom-4 left-0 right-0 text-center text-5xl sm:text-6xl text-white z-10">About</h1>
+        <h1 className="absolute bottom-4 left-0 right-0 text-center text-4xl sm:text-6xl text-white z-10 px-4">About</h1>
       </div>
 
       {/* Bio */}
@@ -37,17 +37,17 @@ export default function AboutPage() {
             { value: '40+', label: 'Live Shows' },
             { value: '15+', label: 'Cities' },
           ].map((stat) => (
-            <div key={stat.label} className="flex flex-col items-center justify-center py-8 px-4 border-r border-[var(--gnr-border)] last:border-r-0">
-              <span className="font-[family-name:var(--gnr-font-display)] text-3xl sm:text-4xl text-[var(--gnr-brand)]">{stat.value}</span>
-              <span className="font-[family-name:var(--gnr-font-display)] text-xs uppercase tracking-widest text-[var(--gnr-muted)] mt-1">{stat.label}</span>
+            <div key={stat.label} className="flex flex-col items-center justify-center py-6 sm:py-8 px-2 sm:px-4 border-r border-[var(--gnr-border)] last:border-r-0 text-center">
+              <span className="font-[family-name:var(--gnr-font-display)] text-2xl sm:text-4xl text-[var(--gnr-brand)]">{stat.value}</span>
+              <span className="font-[family-name:var(--gnr-font-display)] text-[10px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-[var(--gnr-muted)] mt-1">{stat.label}</span>
             </div>
           ))}
         </div>
 
         {/* Body copy + drifting pills */}
         <DriftingPills artists={siteConfig.bio.inspirations ?? []}>
-          <div className="max-w-xl w-full bg-[var(--gnr-bg)] border border-[var(--gnr-border)] px-8 py-8" style={{ boxShadow: '0 0 60px 20px var(--gnr-bg)' }}>
-            <p className="text-xl sm:text-2xl font-[family-name:var(--gnr-font-display)] text-[var(--gnr-text)] leading-relaxed border-l-4 border-[var(--gnr-brand)] pl-5">
+          <div className="max-w-xl w-full bg-[var(--gnr-bg)] border border-[var(--gnr-border)] px-5 py-6 sm:px-8 sm:py-8" style={{ boxShadow: '0 0 60px 20px var(--gnr-bg)' }}>
+            <p className="text-lg sm:text-2xl font-[family-name:var(--gnr-font-display)] text-[var(--gnr-text)] leading-relaxed border-l-4 border-[var(--gnr-brand)] pl-4 sm:pl-5">
               {siteConfig.bio.full.split('\n\n')[0]}
             </p>
           </div>
