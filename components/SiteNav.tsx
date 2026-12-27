@@ -49,8 +49,9 @@ export default function SiteNav() {
         </Link>
         <button
           onClick={() => setOpen(!open)}
-          className="flex flex-col gap-[5px] p-2 ml-auto"
+          className="flex flex-col gap-[5px] p-2.5 ml-auto"
           aria-label="Toggle menu"
+          aria-expanded={open}
         >
           <span className={`block w-6 h-[2px] bg-[var(--gnr-text)] transition-all duration-300 ${open ? 'rotate-45 translate-y-[7px]' : ''}`} />
           <span className={`block w-6 h-[2px] bg-[var(--gnr-text)] transition-all duration-300 ${open ? 'opacity-0' : ''}`} />
@@ -60,7 +61,7 @@ export default function SiteNav() {
 
       {/* Mobile dropdown */}
       {open && (
-        <div className="md:hidden absolute top-full left-0 right-0 border-t border-[var(--gnr-border)] bg-[var(--gnr-bg)] z-50">
+        <div className="md:hidden absolute top-full left-0 right-0 border-t border-b border-[var(--gnr-border)] bg-[var(--gnr-bg)] shadow-2xl z-50">
           <ul className="flex flex-col py-4">
             {allLinks.map((item) => (
               <li key={item.href}>

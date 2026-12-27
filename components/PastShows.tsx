@@ -91,7 +91,7 @@ export default function PastShows({ past }: { past: Show[] }) {
                     key={show.id}
                     className="relative flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 px-4 py-3 border-b border-[var(--gnr-border)] opacity-50 hover:opacity-75 transition-opacity"
                   >
-                    <span className="font-[family-name:var(--gnr-font-display)] text-xs uppercase tracking-wider text-[var(--gnr-muted)] shrink-0 min-w-[180px]">
+                    <span className="font-[family-name:var(--gnr-font-display)] text-xs uppercase tracking-wider text-[var(--gnr-muted)] shrink-0 sm:min-w-[180px]">
                       {formatDate(show.event_date)}
                     </span>
                     <div className="flex flex-col gap-0.5">
